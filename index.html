@@ -1,0 +1,97 @@
+import React, { useState } from "react"; import { motion } from "framer-motion"; import { Phone, Mail, MapPin, Snowflake, Globe } from "lucide-react"; import { Card, CardContent } from "@/components/ui/card"; import { Button } from "@/components/ui/button"; import { Input } from "@/components/ui/input";
+
+export default function ArakTechWebsite() { const [lang, setLang] = useState("ar"); const [area, setArea] = useState(0);
+
+const isArabic = lang === "ar";
+
+const content = { ar: { brand: "أرك تك", heroTitle: "حلول احترافية للتبريد والتكييف", heroDesc: "تركيب وصيانة وإصلاح أنظمة التكييف بأعلى معايير الجودة والاعتمادية.", quote: "احصل على عرض سعر", services: "خدماتنا", about: "من نحن", contact: "تواصل معنا", request: "طلب خدمة", install: "تركيب مكيفات", maintenance: "عقود صيانة", repair: "إصلاح أعطال طارئة", aboutText: "شركة أرك تك متخصصة في أنظمة التبريد والتكييف للمشاريع السكنية والتجارية مع التركيز على الجودة ورضا العميل.", calculator: "حاسبة القدرة التبريدية", areaPlaceholder: "ادخل المساحة بالمتر المربع", result: "القدرة المطلوبة تقريبا", ton: "طن تبريد", whatsapp: "إرسال عبر واتساب" }, en: { brand: "Arak Tech", heroTitle: "Professional Cooling & AC Solutions", heroDesc: "Installation, maintenance and repair with the highest quality standards.", quote: "Get Quote", services: "Services", about: "About", contact: "Contact", request: "Request Service", install: "AC Installation", maintenance: "Maintenance Contracts", repair: "Emergency Repairs", aboutText: "Arak Tech specializes in residential and commercial HVAC systems with focus on quality and customer satisfaction.", calculator: "Cooling Capacity Calculator", areaPlaceholder: "Enter area in square meters", result: "Required capacity approx", ton: "Cooling Ton", whatsapp: "Send via WhatsApp" } };
+
+const t = content[lang]; const coolingTon = area ? (area / 25).toFixed(2) : 0;
+
+const sendWhatsApp = () => { const message = isArabic ? مرحبا، أحتاج عرض سعر لمساحة ${area} متر مربع : Hello, I need a quote for ${area} sqm; window.open(https://wa.me/9665XXXXXXXX?text=${encodeURIComponent(message)}, "_blank"); };
+
+return ( <div dir={isArabic ? "rtl" : "ltr"} className="min-h-screen bg-gradient-to-b from-slate-50 to-white text-slate-800"> {/* Header */} <header className="flex justify-between items-center p-4 md:p-6 shadow-sm bg-white sticky top-0 z-50"> <div className="flex items-center gap-2 text-xl md:text-2xl font-bold text-blue-600"> <Snowflake className="w-6 h-6" /> {t.brand} </div> <div className="flex items-center gap-3"> <Button variant="outline" size="sm" onClick={() => setLang(isArabic ? "en" : "ar")}> <Globe className="w-4 h-4 mr-1" /> {isArabic ? "EN" : "عربي"} </Button> <Button className="rounded-2xl hidden md:block">{t.request}</Button> </div> </header>
+
+{/* Hero */}
+  <section className="text-center py-16 px-4 md:py-24">
+    <motion.h1
+      initial={{ opacity: 0, y: -20 }}
+      animate={{ opacity: 1, y: 0 }}
+      transition={{ duration: 0.8 }}
+      className="text-3xl md:text-5xl font-bold mb-6"
+    >
+      {t.heroTitle}
+    </motion.h1>
+    <p className="max-w-2xl mx-auto text-base md:text-lg text-slate-600 mb-8">
+      {t.heroDesc}
+    </p>
+    <Button className="rounded-2xl px-6 py-5 text-lg">{t.quote}</Button>
+  </section>
+
+  {/* Services */}
+  <section className="py-16 px-4 bg-slate-50">
+    <h2 className="text-2xl md:text-3xl font-bold text-center mb-12">{t.services}</h2>
+    <div className="grid md:grid-cols-3 gap-6">
+      {[t.install, t.maintenance, t.repair].map((service, index) => (
+        <Card key={index} className="rounded-2xl shadow-md hover:shadow-xl transition">
+          <CardContent className="p-6 text-center">
+            <h3 className="text-lg md:text-xl font-semibold mb-4">{service}</h3>
+            <p className="text-slate-600 text-sm">Certified technicians with latest equipment.</p>
+          </CardContent>
+        </Card>
+      ))}
+    </div>
+  </section>
+
+  {/* Calculator */}
+  <section className="py-16 px-4">
+    <div className="max-w-xl mx-auto text-center">
+      <h2 className="text-2xl md:text-3xl font-bold mb-6">{t.calculator}</h2>
+      <Input
+        type="number"
+        placeholder={t.areaPlaceholder}
+        className="mb-4"
+        onChange={(e) => setArea(e.target.value)}
+      />
+      {area > 0 && (
+        <p className="text-lg font-semibold mb-4">
+          {t.result}: {coolingTon} {t.ton}
+        </p>
+      )}
+      <Button onClick={sendWhatsApp} className="rounded-2xl">
+        {t.whatsapp}
+      </Button>
+    </div>
+  </section>
+
+  {/* About */}
+  <section className="py-16 px-4 bg-slate-50 text-center">
+    <h2 className="text-2xl md:text-3xl font-bold mb-6">{t.about}</h2>
+    <p className="text-slate-600 max-w-3xl mx-auto leading-relaxed">{t.aboutText}</p>
+  </section>
+
+  {/* Contact */}
+  <section className="py-16 px-4 text-center">
+    <h2 className="text-2xl md:text-3xl font-bold mb-12">{t.contact}</h2>
+    <div className="grid md:grid-cols-3 gap-8">
+      <div className="flex flex-col items-center gap-3">
+        <Phone className="w-6 h-6 text-blue-600" />
+        <p>+966 5X XXX XXXX</p>
+      </div>
+      <div className="flex flex-col items-center gap-3">
+        <Mail className="w-6 h-6 text-blue-600" />
+        <p>info@araktech.com</p>
+      </div>
+      <div className="flex flex-col items-center gap-3">
+        <MapPin className="w-6 h-6 text-blue-600" />
+        <p>Saudi Arabia</p>
+      </div>
+    </div>
+  </section>
+
+  <footer className="text-center py-6 text-sm text-slate-500 bg-white border-t">
+    © {new Date().getFullYear()} {t.brand}. All rights reserved.
+  </footer>
+</div>
+
+); }
